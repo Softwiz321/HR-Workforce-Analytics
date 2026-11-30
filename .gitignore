@@ -1,0 +1,31 @@
+# Temporary files
+*.tmp
+*.temp
+*.log
+~$*
+
+# ZIP archives
+*.zip
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Power BI temporary files
+*.pbix.tmp
+.pbi/
+
+# Environment variables
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
