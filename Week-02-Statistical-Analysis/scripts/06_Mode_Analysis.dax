@@ -1,0 +1,116 @@
+HR_Mode_Analysis =
+VAR AgeFreq =
+    ADDCOLUMNS(
+        VALUES('HR_Employee_Data'[Age]),
+        "Frequency", CALCULATE(COUNTROWS('HR_Employee_Data'))
+    )
+
+VAR IncomeFreq =
+    ADDCOLUMNS(
+        VALUES('HR_Employee_Data'[MonthlyIncome]),
+        "Frequency", CALCULATE(COUNTROWS('HR_Employee_Data'))
+    )
+
+VAR ExperienceFreq =
+    ADDCOLUMNS(
+        VALUES('HR_Employee_Data'[TotalWorkingYears]),
+        "Frequency", CALCULATE(COUNTROWS('HR_Employee_Data'))
+    )
+
+VAR TenureFreq =
+    ADDCOLUMNS(
+        VALUES('HR_Employee_Data'[YearsAtCompany]),
+        "Frequency", CALCULATE(COUNTROWS('HR_Employee_Data'))
+    )
+
+VAR DistanceFreq =
+    ADDCOLUMNS(
+        VALUES('HR_Employee_Data'[DistanceFromHome]),
+        "Frequency", CALCULATE(COUNTROWS('HR_Employee_Data'))
+    )
+
+VAR SatisfactionFreq =
+    ADDCOLUMNS(
+        VALUES('HR_Employee_Data'[JobSatisfaction]),
+        "Frequency", CALCULATE(COUNTROWS('HR_Employee_Data'))
+    )
+
+VAR PerformanceFreq =
+    ADDCOLUMNS(
+        VALUES('HR_Employee_Data'[PerformanceRating]),
+        "Frequency", CALCULATE(COUNTROWS('HR_Employee_Data'))
+    )
+
+VAR HikeFreq =
+    ADDCOLUMNS(
+        VALUES('HR_Employee_Data'[PercentSalaryHike]),
+        "Frequency", CALCULATE(COUNTROWS('HR_Employee_Data'))
+    )
+
+RETURN
+    UNION(
+        ROW(
+            "Attribute", "Age",
+            "Mode", CONCATENATEX(
+                TOPN(1, AgeFreq, [Frequency], DESC),
+                [Age], ", ", [Age], ASC
+            ),
+            "Frequency", MAXX(AgeFreq, [Frequency])
+        ),
+        ROW(
+            "Attribute", "Monthly Income",
+            "Mode", CONCATENATEX(
+                TOPN(1, IncomeFreq, [Frequency], DESC),
+                [MonthlyIncome], ", ", [MonthlyIncome], ASC
+            ),
+            "Frequency", MAXX(IncomeFreq, [Frequency])
+        ),
+        ROW(
+            "Attribute", "Total Working Years",
+            "Mode", CONCATENATEX(
+                TOPN(1, ExperienceFreq, [Frequency], DESC),
+                [TotalWorkingYears], ", ", [TotalWorkingYears], ASC
+            ),
+            "Frequency", MAXX(ExperienceFreq, [Frequency])
+        ),
+        ROW(
+            "Attribute", "Years At Company",
+            "Mode", CONCATENATEX(
+                TOPN(1, TenureFreq, [Frequency], DESC),
+                [YearsAtCompany], ", ", [YearsAtCompany], ASC
+            ),
+            "Frequency", MAXX(TenureFreq, [Frequency])
+        ),
+        ROW(
+            "Attribute", "Distance From Home",
+            "Mode", CONCATENATEX(
+                TOPN(1, DistanceFreq, [Frequency], DESC),
+                [DistanceFromHome], ", ", [DistanceFromHome], ASC
+            ),
+            "Frequency", MAXX(DistanceFreq, [Frequency])
+        ),
+        ROW(
+            "Attribute", "Job Satisfaction",
+            "Mode", CONCATENATEX(
+                TOPN(1, SatisfactionFreq, [Frequency], DESC),
+                [JobSatisfaction], ", ", [JobSatisfaction], ASC
+            ),
+            "Frequency", MAXX(SatisfactionFreq, [Frequency])
+        ),
+        ROW(
+            "Attribute", "Performance Rating",
+            "Mode", CONCATENATEX(
+                TOPN(1, PerformanceFreq, [Frequency], DESC),
+                [PerformanceRating], ", ", [PerformanceRating], ASC
+            ),
+            "Frequency", MAXX(PerformanceFreq, [Frequency])
+        ),
+        ROW(
+            "Attribute", "Percent Salary Hike",
+            "Mode", CONCATENATEX(
+                TOPN(1, HikeFreq, [Frequency], DESC),
+                [PercentSalaryHike], ", ", [PercentSalaryHike], ASC
+            ),
+            "Frequency", MAXX(HikeFreq, [Frequency])
+        )
+    )

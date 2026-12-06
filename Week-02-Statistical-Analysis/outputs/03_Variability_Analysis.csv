@@ -1,0 +1,9 @@
+HR_Variability_Analysis[Attribute]	HR_Variability_Analysis[Minimum]	HR_Variability_Analysis[Maximum]	HR_Variability_Analysis[Range]	HR_Variability_Analysis[Variance]	HR_Variability_Analysis[Std_Deviation]
+Age	18	60	42	83.39827664399081	9.13226569061538
+Monthly Income	1009	19999	18990	22149778.937456146	4706.355164823002
+Total Working Years	0	40	40	60.49937942523948	7.778134700893234
+Years At Company	0	40	40	37.508776898514505	6.124440945793706
+Distance From Home	1	29	28	65.6765426442686	8.104106529671768
+Job Satisfaction	1	4	3	1.2154421768707486	1.10247094150855
+Performance Rating	3	4	1	0.13010504882224794	0.360700774634943
+Percent Salary Hike	11	25	14	13.386031746031762	3.6586926279795304

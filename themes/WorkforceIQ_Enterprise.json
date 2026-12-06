@@ -1,0 +1,89 @@
+
+{
+    "name": "Workforce IQ | Enterprise Intelligence",
+    "dataColors": [
+        "#818CF8",
+        "#22D3EE",
+        "#34D399",
+        "#A78BFA",
+        "#38BDF8",
+        "#FBBF24",
+        "#FB7185",
+        "#F472B6",
+        "#2DD4BF",
+        "#60A5FA"
+    ],
+    "background": "#070B14",
+    "foreground": "#F8FAFC",
+    "tableAccent": "#818CF8",
+    "good": "#34D399",
+    "neutral": "#FBBF24",
+    "bad": "#FB7185",
+    "maximum": "#818CF8",
+    "center": "#111827",
+    "minimum": "#FB7185",
+    "null": "#64748B",
+    "textClasses": {
+        "title": {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 14,
+            "color": "#F8FAFC"
+        },
+        "header": {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 12,
+            "color": "#CBD5E1"
+        },
+        "label": {
+            "fontFace": "Segoe UI",
+            "fontSize": 11,
+            "color": "#94A3B8"
+        },
+        "callout": {
+            "fontFace": "Segoe UI Semibold",
+            "fontSize": 36,
+            "color": "#F8FAFC"
+        }
+    },
+    "visualStyles": {
+        "*": {
+            "*": {
+                "background": [
+                    {
+                        "show": true,
+                        "color": {
+                            "solid": {
+                                "color": "#111827"
+                            }
+                        },
+                        "transparency": 0
+                    }
+                ],
+                "border": [
+                    {
+                        "show": true,
+                        "color": {
+                            "solid": {
+                                "color": "#263247"
+                            }
+                        },
+                        "radius": 14
+                    }
+                ],
+                "title": [
+                    {
+                        "show": true,
+                        "fontColor": {
+                            "solid": {
+                                "color": "#F8FAFC"
+                            }
+                        },
+                        "fontSize": 14,
+                        "fontFamily": "Segoe UI Semibold",
+                        "alignment": "left"
+                    }
+                ]
+            }
+        }
+    }
+}

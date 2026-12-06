@@ -1,0 +1,5 @@
+HR_Hypothesis_Testing[Hypothesis]	HR_Hypothesis_Testing[Test]	HR_Hypothesis_Testing[Statistic]	HR_Hypothesis_Testing[P-value]	HR_Hypothesis_Testing[Alpha]	HR_Hypothesis_Testing[Decision]
+Monthly Income vs Attrition	Welch T-Test	-7.4826	4.4335886282860673e-13	0.05	Reject H0
+Experience vs Attrition	Welch T-Test	-7.0192	1.1598167528069107e-11	0.05	Reject H0
+Overtime vs Attrition	Chi-Square	87.5643	8.158423721538322e-21	0.05	Reject H0
+Gender vs Attrition	Chi-Square	1.117	0.29057244902890855	0.05	Fail to Reject H0

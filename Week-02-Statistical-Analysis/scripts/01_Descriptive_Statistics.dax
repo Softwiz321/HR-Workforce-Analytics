@@ -1,0 +1,43 @@
+HR_Descriptive_Statistics =
+UNION(
+    ROW(
+        "Attribute", "Age",
+        "Mean", CONVERT(AVERAGE('HR_Employee_Data'[Age]), DOUBLE),
+        "Median", CONVERT(MEDIAN('HR_Employee_Data'[Age]), DOUBLE)
+    ),
+    ROW(
+        "Attribute", "Monthly Income",
+        "Mean", CONVERT(AVERAGE('HR_Employee_Data'[MonthlyIncome]), DOUBLE),
+        "Median", CONVERT(MEDIAN('HR_Employee_Data'[MonthlyIncome]), DOUBLE)
+    ),
+    ROW(
+        "Attribute", "Total Working Years",
+        "Mean", CONVERT(AVERAGE('HR_Employee_Data'[TotalWorkingYears]), DOUBLE),
+        "Median", CONVERT(MEDIAN('HR_Employee_Data'[TotalWorkingYears]), DOUBLE)
+    ),
+    ROW(
+        "Attribute", "Years At Company",
+        "Mean", CONVERT(AVERAGE('HR_Employee_Data'[YearsAtCompany]), DOUBLE),
+        "Median", CONVERT(MEDIAN('HR_Employee_Data'[YearsAtCompany]), DOUBLE)
+    ),
+    ROW(
+        "Attribute", "Distance From Home",
+        "Mean", CONVERT(AVERAGE('HR_Employee_Data'[DistanceFromHome]), DOUBLE),
+        "Median", CONVERT(MEDIAN('HR_Employee_Data'[DistanceFromHome]), DOUBLE)
+    ),
+    ROW(
+        "Attribute", "Job Satisfaction",
+        "Mean", CONVERT(AVERAGE('HR_Employee_Data'[JobSatisfaction]), DOUBLE),
+        "Median", CONVERT(MEDIAN('HR_Employee_Data'[JobSatisfaction]), DOUBLE)
+    ),
+    ROW(
+        "Attribute", "Performance Rating",
+        "Mean", CONVERT(AVERAGE('HR_Employee_Data'[PerformanceRating]), DOUBLE),
+        "Median", CONVERT(MEDIAN('HR_Employee_Data'[PerformanceRating]), DOUBLE)
+    ),
+    ROW(
+        "Attribute", "Percent Salary Hike",
+        "Mean", CONVERT(AVERAGE('HR_Employee_Data'[PercentSalaryHike]), DOUBLE),
+        "Median", CONVERT(MEDIAN('HR_Employee_Data'[PercentSalaryHike]), DOUBLE)
+    )
+)

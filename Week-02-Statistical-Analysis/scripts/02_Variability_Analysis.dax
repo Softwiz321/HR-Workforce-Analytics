@@ -1,0 +1,71 @@
+HR_Variability_Analysis =
+VAR Summary =
+    UNION(
+        ROW(
+            "Attribute", "Age",
+            "Minimum", MIN('HR_Employee_Data'[Age]),
+            "Maximum", MAX('HR_Employee_Data'[Age]),
+            "Variance", VAR.P('HR_Employee_Data'[Age]),
+            "Std_Deviation", STDEV.P('HR_Employee_Data'[Age])
+        ),
+        ROW(
+            "Attribute", "Monthly Income",
+            "Minimum", MIN('HR_Employee_Data'[MonthlyIncome]),
+            "Maximum", MAX('HR_Employee_Data'[MonthlyIncome]),
+            "Variance", VAR.P('HR_Employee_Data'[MonthlyIncome]),
+            "Std_Deviation", STDEV.P('HR_Employee_Data'[MonthlyIncome])
+        ),
+        ROW(
+            "Attribute", "Total Working Years",
+            "Minimum", MIN('HR_Employee_Data'[TotalWorkingYears]),
+            "Maximum", MAX('HR_Employee_Data'[TotalWorkingYears]),
+            "Variance", VAR.P('HR_Employee_Data'[TotalWorkingYears]),
+            "Std_Deviation", STDEV.P('HR_Employee_Data'[TotalWorkingYears])
+        ),
+        ROW(
+            "Attribute", "Years At Company",
+            "Minimum", MIN('HR_Employee_Data'[YearsAtCompany]),
+            "Maximum", MAX('HR_Employee_Data'[YearsAtCompany]),
+            "Variance", VAR.P('HR_Employee_Data'[YearsAtCompany]),
+            "Std_Deviation", STDEV.P('HR_Employee_Data'[YearsAtCompany])
+        ),
+        ROW(
+            "Attribute", "Distance From Home",
+            "Minimum", MIN('HR_Employee_Data'[DistanceFromHome]),
+            "Maximum", MAX('HR_Employee_Data'[DistanceFromHome]),
+            "Variance", VAR.P('HR_Employee_Data'[DistanceFromHome]),
+            "Std_Deviation", STDEV.P('HR_Employee_Data'[DistanceFromHome])
+        ),
+        ROW(
+            "Attribute", "Job Satisfaction",
+            "Minimum", MIN('HR_Employee_Data'[JobSatisfaction]),
+            "Maximum", MAX('HR_Employee_Data'[JobSatisfaction]),
+            "Variance", VAR.P('HR_Employee_Data'[JobSatisfaction]),
+            "Std_Deviation", STDEV.P('HR_Employee_Data'[JobSatisfaction])
+        ),
+        ROW(
+            "Attribute", "Performance Rating",
+            "Minimum", MIN('HR_Employee_Data'[PerformanceRating]),
+            "Maximum", MAX('HR_Employee_Data'[PerformanceRating]),
+            "Variance", VAR.P('HR_Employee_Data'[PerformanceRating]),
+            "Std_Deviation", STDEV.P('HR_Employee_Data'[PerformanceRating])
+        ),
+        ROW(
+            "Attribute", "Percent Salary Hike",
+            "Minimum", MIN('HR_Employee_Data'[PercentSalaryHike]),
+            "Maximum", MAX('HR_Employee_Data'[PercentSalaryHike]),
+            "Variance", VAR.P('HR_Employee_Data'[PercentSalaryHike]),
+            "Std_Deviation", STDEV.P('HR_Employee_Data'[PercentSalaryHike])
+        )
+    )
+
+RETURN
+    SELECTCOLUMNS(
+        Summary,
+        "Attribute", [Attribute],
+        "Minimum", CONVERT([Minimum], INTEGER),
+        "Maximum", CONVERT([Maximum], INTEGER),
+        "Range", CONVERT([Maximum] - [Minimum], INTEGER),
+        "Variance", CONVERT([Variance], DOUBLE),
+        "Std_Deviation", CONVERT([Std_Deviation], DOUBLE)
+    )

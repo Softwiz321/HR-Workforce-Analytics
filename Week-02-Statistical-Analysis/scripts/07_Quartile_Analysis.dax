@@ -1,0 +1,68 @@
+HR_Quartile_Analysis =
+VAR Summary =
+    UNION(
+        ROW(
+            "Attribute", "Age",
+            "P10", PERCENTILE.INC('HR_Employee_Data'[Age], 0.10),
+            "Q1", PERCENTILE.INC('HR_Employee_Data'[Age], 0.25),
+            "Q2", PERCENTILE.INC('HR_Employee_Data'[Age], 0.50),
+            "Q3", PERCENTILE.INC('HR_Employee_Data'[Age], 0.75),
+            "P90", PERCENTILE.INC('HR_Employee_Data'[Age], 0.90)
+        ),
+        ROW(
+            "Attribute", "Monthly Income",
+            "P10", PERCENTILE.INC('HR_Employee_Data'[MonthlyIncome], 0.10),
+            "Q1", PERCENTILE.INC('HR_Employee_Data'[MonthlyIncome], 0.25),
+            "Q2", PERCENTILE.INC('HR_Employee_Data'[MonthlyIncome], 0.50),
+            "Q3", PERCENTILE.INC('HR_Employee_Data'[MonthlyIncome], 0.75),
+            "P90", PERCENTILE.INC('HR_Employee_Data'[MonthlyIncome], 0.90)
+        ),
+        ROW(
+            "Attribute", "Total Working Years",
+            "P10", PERCENTILE.INC('HR_Employee_Data'[TotalWorkingYears], 0.10),
+            "Q1", PERCENTILE.INC('HR_Employee_Data'[TotalWorkingYears], 0.25),
+            "Q2", PERCENTILE.INC('HR_Employee_Data'[TotalWorkingYears], 0.50),
+            "Q3", PERCENTILE.INC('HR_Employee_Data'[TotalWorkingYears], 0.75),
+            "P90", PERCENTILE.INC('HR_Employee_Data'[TotalWorkingYears], 0.90)
+        ),
+        ROW(
+            "Attribute", "Years At Company",
+            "P10", PERCENTILE.INC('HR_Employee_Data'[YearsAtCompany], 0.10),
+            "Q1", PERCENTILE.INC('HR_Employee_Data'[YearsAtCompany], 0.25),
+            "Q2", PERCENTILE.INC('HR_Employee_Data'[YearsAtCompany], 0.50),
+            "Q3", PERCENTILE.INC('HR_Employee_Data'[YearsAtCompany], 0.75),
+            "P90", PERCENTILE.INC('HR_Employee_Data'[YearsAtCompany], 0.90)
+        ),
+        ROW(
+            "Attribute", "Distance From Home",
+            "P10", PERCENTILE.INC('HR_Employee_Data'[DistanceFromHome], 0.10),
+            "Q1", PERCENTILE.INC('HR_Employee_Data'[DistanceFromHome], 0.25),
+            "Q2", PERCENTILE.INC('HR_Employee_Data'[DistanceFromHome], 0.50),
+            "Q3", PERCENTILE.INC('HR_Employee_Data'[DistanceFromHome], 0.75),
+            "P90", PERCENTILE.INC('HR_Employee_Data'[DistanceFromHome], 0.90)
+        ),
+        ROW(
+            "Attribute", "Percent Salary Hike",
+            "P10", PERCENTILE.INC('HR_Employee_Data'[PercentSalaryHike], 0.10),
+            "Q1", PERCENTILE.INC('HR_Employee_Data'[PercentSalaryHike], 0.25),
+            "Q2", PERCENTILE.INC('HR_Employee_Data'[PercentSalaryHike], 0.50),
+            "Q3", PERCENTILE.INC('HR_Employee_Data'[PercentSalaryHike], 0.75),
+            "P90", PERCENTILE.INC('HR_Employee_Data'[PercentSalaryHike], 0.90)
+        )
+    )
+
+RETURN
+    SELECTCOLUMNS(
+        Summary,
+        "Attribute", [Attribute],
+        "P10", CONVERT([P10], DOUBLE),
+        "Q1", CONVERT([Q1], DOUBLE),
+        "Q2", CONVERT([Q2], DOUBLE),
+        "Q3", CONVERT([Q3], DOUBLE),
+        "P90", CONVERT([P90], DOUBLE),
+        "IQR", CONVERT([Q3] - [Q1], DOUBLE),
+        "Lower_Bound",
+            CONVERT([Q1] - 1.5 * ([Q3] - [Q1]), DOUBLE),
+        "Upper_Bound",
+            CONVERT([Q3] + 1.5 * ([Q3] - [Q1]), DOUBLE)
+    )
