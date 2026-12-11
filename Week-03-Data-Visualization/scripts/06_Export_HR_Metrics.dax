@@ -1,0 +1,15 @@
+EVALUATE
+ROW(
+    "Total Employees", [Total Employees],
+    "Attrition Count", [Attrition Count],
+    "Retained Employees", [Retained Employees],
+    "Attrition Rate (%)", [Attrition Rate] * 100,
+    "Retention Rate (%)", [Retention Rate] * 100,
+    "Average Monthly Income", [Average Monthly Income],
+    "Average Employee Age", [Average Employee Age],
+    "Average Work Experience", [Average Work Experience],
+    "Average Employee Tenure", [Average Employee Tenure],
+    "Average Job Satisfaction", [Average Job Satisfaction],
+    "Overtime Employee Count", [Overtime Employee Count],
+    "Overtime Employee Rate (%)", [Overtime Employee Rate] * 100
+)

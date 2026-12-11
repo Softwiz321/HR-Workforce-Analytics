@@ -1,0 +1,25 @@
+Average Work Experience =
+AVERAGE('HR_Employee_Data'[TotalWorkingYears])
+
+
+Average Employee Tenure =
+AVERAGE('HR_Employee_Data'[YearsAtCompany])
+
+
+Average Job Satisfaction =
+AVERAGE('HR_Employee_Data'[JobSatisfaction])
+
+
+Overtime Employee Count =
+CALCULATE(
+    [Total Employees],
+    'HR_Employee_Data'[OverTime] = "Yes"
+)
+
+
+Overtime Employee Rate =
+DIVIDE(
+    [Overtime Employee Count],
+    [Total Employees],
+    0
+)
